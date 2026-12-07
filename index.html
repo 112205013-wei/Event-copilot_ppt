@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Copilot — AI 驅動的一站式智慧策展與現場互動平台｜期末展演簡報</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#D5D2C1',
+            ivory: '#F7F5EE',
+            walnut: '#370D00',
+            terracotta: '#A46843',
+            amberwheat: '#BD8E62'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'hickory': '0 20px 50px -12px rgba(55, 13, 0, 0.16)',
+            'hickory-sm': '0 8px 24px -6px rgba(55, 13, 0, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 全域溫潤亞麻背景與微點紋理 */
+    body {
+      background-color: #D5D2C1;
+      color: #370D00;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image: radial-gradient(rgba(55, 13, 0, 0.11) 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    /* 投影片轉場進場動畫 */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .slide-animate {
+      animation: slideFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 微光呼吸光暈 */
+    @keyframes auroraPulse {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+      50% { transform: scale(1.12) translate(8px, -8px); opacity: 0.55; }
+    }
+    .animate-aurora {
+      animation: auroraPulse 7s ease-in-out infinite;
+    }
+
+    /* 海報 AI 雷射掃描線動畫 */
+    @keyframes laserScan {
+      0% { top: 4%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 92%; opacity: 0; }
+    }
+    .laser-line {
+      animation: laserScan 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* SVG 訊號流動虛線動畫 */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .svg-flow-active {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.8s linear infinite;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(55, 13, 0, 0.05);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(164, 104, 67, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A46843;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#BD8E62]/40 selection:text-[#370D00]">
+
+  <!-- 頂部簡報控制台（Header） -->
+  <header class="sticky top-0 z-40 bg-[#F7F5EE]/90 backdrop-blur-md border-b border-[#370D00]/15 px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- 品牌識別 -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#370D00] text-[#F7F5EE] flex items-center justify-center shadow-sm">
+          <!-- Sparkles SVG -->
+          <svg class="w-5 h-5 text-[#BD8E62]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l1.9 5.8a2 2 0 001.3 1.3L21 12l-5.8 1.9a2 2 0 00-1.3 1.3L12 21l-1.9-5.8a2 2 0 00-1.3-1.3L3 12l5.8-1.9a2 2 0 001.3-1.3L12 3z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base tracking-tight text-[#370D00]">Event Copilot</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#BD8E62]/30 text-[#370D00] font-semibold">FINAL SHOWCASE</span>
+          </div>
+          <p class="text-[11px] text-[#A46843] font-medium hidden sm:block">AI 驅動的一站式智慧策展與現場互動平台</p>
+        </div>
+      </div>
+
+      <!-- 頁碼膠囊導覽列 -->
+      <nav aria-label="投影片快速切換" class="hidden lg:flex items-center gap-1.5 bg-[#D5D2C1]/60 p-1 rounded-2xl border border-[#370D00]/10" id="top-nav-pills">
+        <!-- 由 JS 動態生成 1~8 頁按鈕 -->
+      </nav>
+
+      <!-- 右側功能按鈕組 -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleOverview()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#D5D2C1]/70 hover:bg-[#BD8E62]/40 text-[#370D00] border border-[#370D00]/15 flex items-center gap-1.5 transition" title="開啟投影片總覽 (G)">
+          <svg class="w-3.5 h-3.5 text-[#A46843]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>總覽</span>
+        </button>
+
+        <button onclick="toggleFullScreen()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#D5D2C1]/70 hover:bg-[#BD8E62]/40 text-[#370D00] border border-[#370D00]/15 flex items-center gap-1.5 transition" title="切換全螢幕演示 (F)">
+          <svg class="w-3.5 h-3.5 text-[#A46843]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+          </svg>
+          <span class="hidden sm:inline">全螢幕</span>
+        </button>
+
+        <button onclick="downloadPresentation()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#370D00] hover:bg-[#A46843] text-[#F7F5EE] flex items-center gap-1.5 shadow-sm transition" title="下載單一 HTML 簡報檔供離線備份">
+          <svg class="w-3.5 h-3.5 text-[#BD8E62]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>下載簡報檔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 頂部進度條 -->
+    <div class="w-full h-1 bg-[#370D00]/10 mt-2.5 rounded-full overflow-hidden">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-[#370D00] via-[#A46843] to-[#BD8E62] transition-all duration-500 rounded-full" style="width: 12.5%;"></div>
+    </div>
+  </header>
+
+  <!-- 全域提示訊息 Toast -->
+  <div id="toast-box" class="fixed top-20 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#370D00] text-[#F7F5EE] text-xs font-medium shadow-hickory border border-[#BD8E62]/40">
+    <span class="w-2 h-2 rounded-full bg-[#BD8E62]"></span>
+    <span id="toast-text">提示訊息</span>
+  </div>
+
+  <!-- 投影片總覽彈窗（Overview Grid Modal） -->
+  <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-[#370D00]/75 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
+    <div class="max-w-5xl mx-auto bg-[#F7F5EE] rounded-3xl p-6 sm:p-8 border border-[#370D00]/20 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-[#370D00]/15 pb-4">
+        <div>
+          <span class="text-xs font-mono text-[#A46843] font-bold">SLIDE DECK OVERVIEW</span>
+          <h2 class="text-xl font-bold text-[#370D00]">簡報章節目錄總覽（點擊任意頁面快速跳轉）</h2>
+        </div>
+        <button onclick="toggleOverview()" class="p-2 rounded-xl bg-[#D5D2C1]/60 hover:bg-[#A46843] hover:text-[#F7F5EE] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 由 JS 動態渲染縮圖卡片 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 主簡報舞台容器 -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-6">
+    <div id="slide-stage" class="w-full max-w-6xl bg-[#F7F5EE] rounded-3xl border border-[#370D00]/15 shadow-hickory p-6 sm:p-10 relative overflow-hidden min-h-[560px] flex flex-col justify-between">
+      <!-- 动态背景微光 -->
+      <div id="stage-glow-1" class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#BD8E62]/30 blur-3xl animate-aurora transition-colors duration-700"></div>
+      <div id="stage-glow-2" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#A46843]/20 blur-3xl transition-colors duration-700"></div>
+
+      <!-- 動態渲染投影片內容區 -->
+      <div id="slide-content" class="relative z-10 flex-1 flex flex-col justify-center slide-animate">
+        <!-- 投影片內容將透過 JS 動態注入 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部控制列（Footer Navigation） -->
+  <footer class="bg-[#F7F5EE]/90 backdrop-blur-md border-t border-[#370D00]/15 px-4 sm:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-xs text-[#370D00]/75">
+        <span class="font-mono font-bold text-[#370D00] bg-[#D5D2C1]/70 px-2.5 py-1 rounded-lg" id="slide-counter">01 / 08</span>
+        <span id="slide-footer-title" class="font-medium truncate max-w-[200px] sm:max-w-md">封面：從海報到現場的 AI 策展工作台</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 text-[11px] text-[#370D00]/60">
+        <kbd class="px-1.5 py-0.5 rounded bg-[#D5D2C1]/70 border border-[#370D00]/15 font-mono">←</kbd>
+        <kbd class="px-1.5 py-0.5 rounded bg-[#D5D2C1]/70 border border-[#370D00]/15 font-mono">→</kbd>
+        <span>切換投影片・點擊畫面元件可即時互動</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-prev" onclick="prevSlide()" class="px-4 py-2 rounded-xl text-xs font-bold border border-[#370D00]/20 bg-[#F7F5EE] hover:bg-[#D5D2C1]/60 text-[#370D00] disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>上一頁</span>
+        </button>
+        <button id="btn-next" onclick="nextSlide()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#370D00] hover:bg-[#A46843] text-[#F7F5EE] disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5 shadow-sm transition">
+          <span>下一頁</span>
+          <svg class="w-4 h-4 text-[#BD8E62]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       全域簡報狀態管理 (Presentation State)
+       ===================================================================== */
+    let currentSlide = 0;
+
+    // 各頁互動元件的獨立狀態
+    const interactiveState = {
+      // Slide 1: 封面選中的主題色票
+      coverPaletteIdx: 0,
+      // Slide 2: 痛點與解決方案索引 (0~3)
+      painPointIdx: 0,
+      // Slide 3: 系統架構選中的層級 (0~3)
+      archNodeIdx: 1,
+      // Slide 4: 海報取色模擬狀態 ('idle' | 'scanning' | 'done')
+      posterScanStatus: 'idle',
+      // Slide 5: AI 三大產出分頁 ('rundown' | 'budget' | 'marketing')
+      aiOutputTab: 'rundown',
+      expandedRundownIdx: 0,
+      budgetItems: [
+        { id: 'b1', category: '硬體舞台', item: '四維堂燈光音響與發電機租借', amount: 16000, active: true },
+        { id: 'b2', category: '活動演出', item: '知名壓軸歌手與校友樂團車馬費', amount: 10000, active: true },
+        { id: 'b3', category: '視覺宣傳', item: '紀念海報大圖輸出與識別證印製', amount: 6500, active: true },
+        { id: 'b4', category: '現場物資', item: '限量微光紙燈籠 300 份與工作餐', amount: 4000, active: true },
+        { id: 'b5', category: '獎品禮券', item: '頭獎 iPad Air 與市集消費折價券', amount: 2000, active: true }
+      ],
+      marketingChannel: 'ig', // 'ig' | 'threads' | 'video'
+      // Slide 6: 官網報名與個資隱碼鎖
+      ticketIssued: false,
+      attendeeNameInput: '林語柔',
+      attendeeDeptInput: '資管系三',
+      privacyLocked: true,
+      registrations: [
+        { name: '李政緯', email: 'chengwei.li@gmail.com', phone: '0912-345-678', dept: '財政三' },
+        { name: '陳婉婷', email: 'wanting_c@yahoo.com.tw', phone: '0923-456-789', dept: '傳播一' },
+        { name: '王誌嘉', email: 'zhijia.wang@gmail.com', phone: '0934-567-890', dept: '企管校友' }
+      ],
+      // Slide 7: 現場互動三合一 (投票、Q&A審核、抽獎)
+      pollOptions: [
+        { id: 'p1', label: '四維堂前草地與羅馬廣場', votes: 48 },
+        { id: 'p2', label: '達賢圖書館湖畔步道', votes: 62 },
+        { id: 'p3', label: '水岸電梯與醉夢溪畔', votes: 35 },
+        { id: 'p4', label: '指南路宵夜街與麥側', votes: 54 }
+      ],
+      userVotedId: null,
+      pendingQuestions: [
+        { id: 'q1', author: '草地音樂迷', text: '請問最後壓軸合唱時會有大合照環節嗎？想跟樂團一起入鏡！', approved: false },
+        { id: 'q2', author: '企管系校友', text: '畢業五年第一次回母校參加校慶晚會，羅馬廣場的市集氛圍超棒！', approved: true }
+      ],
+      raffleSpinning: false,
+      raffleWinner: null,
+      // Slide 8: 匯出檔案預覽選擇 (0~3)
+      exportDocIdx: 0
+    };
+
+    /* =====================================================================
+       投影片資料定義
+       ===================================================================== */
+    const slidesMeta = [
+      { short: '01 封面', title: '封面：從海報到現場的 AI 策展工作台' },
+      { short: '02 痛點', title: '開發背景：傳統活動籌備的四大斷裂與解法' },
+      { short: '03 架構', title: '運作基礎：多模態 AI 與三端即時雲端架構' },
+      { short: '04 視覺', title: '實戰 Step 1-2：參數設定與主視覺 AI 智慧取色' },
+      { short: '05 企劃', title: '實戰 Step 3：AI 一鍵生成細流、預算與行銷腳本' },
+      { short: '06 官網', title: '實戰 Step 4：一頁式報名官網與個資隱碼防護' },
+      { short: '07 現場', title: '活動現場實戰：QR 報到、即時互動牆與大螢幕抽獎' },
+      { short: '08 結案', title: '一鍵多格式匯出與專案總結' }
+    ];
+
+    /* =====================================================================
+       Toast 提示工具
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2600);
+    }
+
+    /* =====================================================================
+       個資隱碼工具函式 (比照 securityService.js)
+       ===================================================================== */
+    function maskEmail(email) {
+      if (!email || !email.includes('@')) return '***';
+      const [user, domain] = email.split('@');
+      return `${user[0]}***@${domain}`;
+    }
+    function maskPhone(phone) {
+      if (!phone) return '***';
+      return phone.replace(/(\d{4})-?(\d{3})-?(\d{3})/, '$1-***-$3');
+    }
+
+    /* =====================================================================
+       渲染各頁投影片 HTML 模板
+       ===================================================================== */
+    function getSlideHTML(index) {
+      switch (index) {
+        /* -----------------------------------------------------------------
+           SLIDE 1: 封面頁 (Cover)
+           ----------------------------------------------------------------- */
+        case 0: {
+          const palettes = [
+            { name: '深胡桃木棕', hex: '#370D00', desc: '沉穩主視覺基底與深色大螢幕投影', glow: 'rgba(55, 13, 0, 0.25)' },
+            { name: '陶土暖橘', hex: '#A46843', desc: '核心行動呼籲（CTA）與互動強調色', glow: 'rgba(164, 104, 67, 0.35)' },
+            { name: '琥珀麥金', hex: '#BD8E62', desc: '微光高光點綴與榮譽徽章質感', glow: 'rgba(189, 142, 98, 0.45)' },
+            { name: '溫潤亞麻米', hex: '#D5D2C1', desc: '高可讀性無眩光工作台背景畫布', glow: 'rgba(213, 210, 193, 0.65)' }
+          ];
+          const activePal = palettes[interactiveState.coverPaletteIdx];
+
+          return `
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#370D00] text-[#F7F5EE] text-xs font-semibold shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-[#BD8E62] animate-ping"></span>
+                  <span>期末專案成果展演 • 互動式簡報</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#370D00] leading-[1.18]">
+                  Event Copilot<br/>
+                  <span class="text-[#A46843]">從海報到現場的</span><br/>
+                  AI 策展工作台
+                </h1>
+
+                <p class="text-sm sm:text-base text-[#370D00]/80 leading-relaxed max-w-xl">
+                  只需輸入活動參數並上傳一張主視覺海報，透過 <strong>Google Gemini 多模態視覺分析</strong>自動萃取色彩基因，一鍵生成完整企劃書、預算表、一頁式報名官網，並串聯活動當天的 <strong>QR 報到、即時互動牆與大螢幕抽獎</strong>。
+                </p>
+
+                <!-- 互動設計系統色票切換器 -->
+                <div class="p-4 rounded-2xl bg-[#D5D2C1]/50 border border-[#370D00]/15 space-y-2.5 max-w-xl">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-[#370D00]">🎨 點擊體驗設計系統色彩（Design Tokens）</span>
+                    <span class="font-mono text-[#A46843] font-semibold">${activePal.name} ${activePal.hex}</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${palettes.map((p, idx) => `
+                      <button onclick="selectCoverPalette(${idx})" class="p-2 rounded-xl border text-left transition flex flex-col gap-1.5 ${interactiveState.coverPaletteIdx === idx ? 'border-[#370D00] bg-[#F7F5EE] shadow-sm scale-[1.02]' : 'border-[#370D00]/15 bg-[#F7F5EE]/60 hover:bg-[#F7F5EE]'}">
+                        <span class="w-full h-5 rounded-lg border border-[#370D00]/15" style="background-color: ${p.hex}"></span>
+                        <span class="text-[11px] font-bold text-[#370D00] truncate">${p.name}</span>
+                        <span class="text-[10px] font-mono text-[#370D00]/65">${p.hex}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                  <p class="text-xs text-[#370D00]/75">${activePal.desc}</p>
+                </div>
+
+                <div class="pt-1 flex flex-wrap items-center gap-3">
+                  <button onclick="nextSlide()" class="px-6 py-3 rounded-2xl bg-[#370D00] hover:bg-[#A46843] text-[#F7F5EE] font-bold text-sm flex items-center gap-2 shadow-hickory-sm transition">
+                    <span>開始簡報演示</span>
+                    <svg class="w-4 h-4 text-[#BD8E62]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                  <a href="https://eventcopilot.vercel.app/" target="_blank" rel="noreferrer" class="px-4 py-3 rounded-2xl border border-[#370D00]/25 bg-[#F7F5EE] hover:bg-[#D5D2C1]/60 text-[#370D00] font-semibold text-xs flex items-center gap-1.5 transition">
+                    <span>開啟線上實機網站 ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 右側原創 SVG 策展工作台動態視覺卡片 -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="w-full max-w-sm rounded-3xl p-5 border-2 transition-all duration-500 shadow-hickory relative overflow-hidden" style="background-color: ${activePal.hex === '#D5D2C1' ? '#370D00' : activePal.hex}; border-color: rgba(55,13,0,0.2);">
+                  <div class="bg-[#F7F5EE] rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-[#370D00]/10 pb-2">
+                      <span class="text-[11px] font-mono font-bold text-[#A46843]">AI CURATION ENGINE</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#BD8E62]/30 text-[#370D00] font-bold">ALL-IN-ONE</span>
+                    </div>
+
+                    <!-- 原創 SVG 插畫：微光漫遊校園之夜與三端連線 -->
+                    <svg viewBox="0 0 320 210" class="w-full h-auto rounded-xl bg-[#370D00] p-2">
+                      <!-- 夜空星星與微光光暈 -->
+                      <circle cx="245" cy="52" r="34" fill="#BD8E62" opacity="0.25"/>
+                      <circle cx="245" cy="52" r="20" fill="#BD8E62" opacity="0.9"/>
+                      <circle cx="55" cy="38" r="2" fill="#F7F5EE" opacity="0.8"/>
+                      <circle cx="110" cy="28" r="1.5" fill="#D5D2C1" opacity="0.7"/>
+                      <circle cx="175" cy="45" r="2" fill="#F7F5EE" opacity="0.8"/>
+                      <!-- 四維堂圓拱剪影 -->
+                      <path d="M 40 165 L 40 95 A 65 65 0 0 1 170 95 L 170 165 Z" fill="#A46843" opacity="0.35"/>
+                      <path d="M 65 165 L 65 110 A 40 40 0 0 1 145 110 L 145 165 Z" fill="#BD8E62" opacity="0.45"/>
+                      <!-- 草地波浪 -->
+                      <path d="M 0 155 Q 90 130 180 150 T 320 140 L 320 210 L 0 210 Z" fill="#A46843" opacity="0.8"/>
+                      <path d="M 0 175 Q 130 155 230 175 T 320 168 L 320 210 L 0 210 Z" fill="#D5D2C1" opacity="0.25"/>
+                      <!-- 底部標籤 -->
+                      <text x="16" y="196" fill="#F7F5EE" font-family="monospace" font-size="11" font-weight="bold">2026 NCCU NIGHT • 500+ ATTENDEES</text>
+                    </svg>
+
+                    <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                      <div class="p-2 rounded-xl bg-[#D5D2C1]/55">
+                        <div class="text-sm font-black text-[#370D00]">60 秒</div>
+                        <div class="text-[10px] text-[#370D00]/70">企劃官網生成</div>
+                      </div>
+                      <div class="p-2 rounded-xl bg-[#D5D2C1]/55">
+                        <div class="text-sm font-black text-[#A46843]">4 種格式</div>
+                        <div class="text-[10px] text-[#370D00]/70">一鍵文件匯出</div>
+                      </div>
+                      <div class="p-2 rounded-xl bg-[#D5D2C1]/55">
+                        <div class="text-sm font-black text-[#370D00]">即時同步</div>
+                        <div class="text-[10px] text-[#370D00]/70">報到互動抽獎</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 2: 開發背景與核心痛點 (Problem & Solution)
+           ----------------------------------------------------------------- */
+        case 1: {
+          const items = [
+            {
+              tag: '痛點 01｜前期企劃',
+              painTitle: '從零撰寫企劃、細流與預算耗時數天',
+              painDesc: '社團幹部與活動企劃常需反覆套用舊 Word 範本，手動計算器材預算、撰寫雨天備案與社群文案，光前期文書就耗費超過 10 小時。',
+              solTitle: 'Gemini 結構化策展引擎：60 秒產出完整專案',
+              solDesc: '輸入 7 項活動基本參數，AI 即自動生成包含目標亮點、Run-down 細流、籌備甘特排程、雨天雙軌備案、分類預算與 IG/Threads/短影音腳本。',
+              metricBefore: '平均 10+ 小時',
+              metricAfter: '約 60 秒完成',
+              saving: '節省 90% 文書時間'
+            },
+            {
+              tag: '痛點 02｜視覺與官網',
+              painTitle: '海報主視覺與活動報名表單風格完全脫節',
+              painDesc: '美宣組辛苦設計出精美海報，但報名只能貼出一串冰冷的 Google 表單連結，缺乏活動品牌官網質感，降低參加者報名意願。',
+              solTitle: '多模態海報取色 × 自動生成專屬一頁式官網',
+              solDesc: '直接讀取海報 Base64 影像，萃取出主色與輔色 Hex 色碼，即時渲染與海報視覺完全一致的一頁式活動官網，並自動生成客製報名欄位與 FAQ。',
+              metricBefore: '外包或手刻網頁',
+              metricAfter: '零程式碼自動生成',
+              saving: '100% 視覺一致性'
+            },
+            {
+              tag: '痛點 03｜報到與通知',
+              painTitle: '報名名單、行前通知與現場紙本簽到各自為政',
+              painDesc: '報名名單匯出後需手動寄發確認信，活動當天工作人員拿著紙本名冊核對姓名，尖峰時刻入口大排長龍且容易登錄錯誤。',
+              solTitle: '電子 QR Code 門票自動派發 × 鏡頭掃碼秒速核銷',
+              solDesc: '參加者送出報名立即獲得專屬 QR Code 電子門票（可串接 EmailJS 自動寄信），現場工作人員開啟網頁相機一掃即完成報到並同步更新雲端狀態。',
+              metricBefore: '平均 25 秒 / 人',
+              metricAfter: '掃碼 1.5 秒 / 人',
+              saving: '入場效率提升 15 倍'
+            },
+            {
+              tag: '痛點 04｜現場互動與資安',
+              painTitle: '投票、留言牆、抽獎需切換多套工具且有個資外洩風險',
+              painDesc: '現場想辦即時投票與抽獎得開 3 個不同網站；結案後 Excel 名單在工作群組傳來傳去，參加者手機與 Email 缺乏隱碼保護。',
+              solTitle: '三合一現場控制台 × 雙重帳密個資隱碼鎖',
+              solDesc: '內建大螢幕即時投票、觀眾 Q&A 審核上牆與已報到名單幸運抽獎；後台配備「個資隱碼鎖」，未解鎖前自動遮罩 Email 與手機號碼並支援一鍵結案匯出。',
+              metricBefore: '切換 3~4 套外掛',
+              metricAfter: '單一後台全掌控',
+              saving: '企業級隱碼防護'
+            }
+          ];
+          const cur = items[interactiveState.painPointIdx];
+
+          return `
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs font-mono font-bold text-[#A46843]">02 / PROBLEM & SOLUTION</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-1">為什麼我們需要 Event Copilot？</h2>
+                <p class="text-xs sm:text-sm text-[#370D00]/75 mt-1">點擊左側「傳統籌備痛點」，查看本系統如何以全流程整合解決問題：</p>
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                <!-- 左側 4 張痛點切換按鈕 -->
+                <div class="lg:col-span-5 space-y-2.5">
+                  ${items.map((item, idx) => `
+                    <button onclick="selectPainPoint(${idx})" class="w-full text-left p-4 rounded-2xl border transition-all ${interactiveState.painPointIdx === idx ? 'bg-[#370D00] text-[#F7F5EE] border-[#370D00] shadow-hickory-sm translate-x-1' : 'bg-[#D5D2C1]/45 hover:bg-[#D5D2C1]/80 text-[#370D00] border-[#370D00]/15'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-mono font-bold ${interactiveState.painPointIdx === idx ? 'text-[#BD8E62]' : 'text-[#A46843]'}">${item.tag}</span>
+                        <span class="text-xs opacity-70">${interactiveState.painPointIdx === idx ? '● 檢視中' : '點擊查看 →'}</span>
+                      </div>
+                      <p class="text-sm font-bold mt-1 leading-snug">${item.painTitle}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- 右側解決方案詳解卡片 -->
+                <div class="lg:col-span-7 bg-[#D5D2C1]/45 rounded-3xl border border-[#370D00]/15 p-6 flex flex-col justify-between space-y-5">
+                  <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/10">
+                      <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D5D2C1] text-[#370D00] mb-1.5">傳統做法瓶頸</span>
+                      <h3 class="text-base font-bold text-[#370D00]">${cur.painTitle}</h3>
+                      <p class="text-xs sm:text-sm text-[#370D00]/75 mt-1.5 leading-relaxed">${cur.painDesc}</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#370D00] text-[#F7F5EE] shadow-sm relative overflow-hidden">
+                      <div class="pointer-events-none absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-[#BD8E62]/25 blur-2xl"></div>
+                      <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#A46843] text-[#F7F5EE] mb-2">Event Copilot 解決方案</span>
+                      <h3 class="text-lg font-bold text-[#F7F5EE]">${cur.solTitle}</h3>
+                      <p class="text-xs sm:text-sm text-[#F7F5EE]/85 mt-2 leading-relaxed">${cur.solDesc}</p>
+                    </div>
+                  </div>
+
+                  <!-- 效益對比數據條 -->
+                  <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="p-3 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/10 text-center">
+                      <span class="text-[11px] text-[#370D00]/60 block">傳統流程</span>
+                      <span class="text-xs sm:text-sm font-bold text-[#370D00]/80 mt-0.5 block line-through">${cur.metricBefore}</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-[#F7F5EE] border border-[#A46843]/40 text-center">
+                      <span class="text-[11px] text-[#A46843] font-semibold block">導入本系統</span>
+                      <span class="text-xs sm:text-sm font-black text-[#370D00] mt-0.5 block">${cur.metricAfter}</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-[#BD8E62]/35 border border-[#A46843]/40 text-center flex flex-col justify-center">
+                      <span class="text-xs sm:text-sm font-black text-[#370D00]">${cur.saving}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 3: 系統架構與運作基礎 (System Architecture)
+           ----------------------------------------------------------------- */
+        case 2: {
+          const layers = [
+            {
+              id: 'L1',
+              name: '前端表現層 & 純前端文件引擎',
+              tech: 'React 18 + Vite + Tailwind CSS + docx / xlsx / PptxGenJS',
+              summary: '無須後端伺服器渲染，直接在瀏覽器端動態套用 AI 萃取的色彩變數，並即時組裝 Word 企劃書、Excel 總表與含海報圖片的 PowerPoint 簡報。',
+              highlights: [
+                'Canvas 圖片壓縮引擎（imageCompressor.js）：上傳海報自動等比縮放並轉為輕量 Base64，兼顧畫質與資料庫寫入速度。',
+                '零伺服器檔案匯出：透過 docx、xlsx 與 PptxGenJS 套件在本地端即時生成標準 Office 檔案，保護活動機密資料不外流。',
+                '響應式三欄策展工作台：左側專案管理、中央參數與視覺輸入、右側七大分頁即時編輯與預覽。'
+              ]
+            },
+            {
+              id: 'L2',
+              name: '多模態 AI 策展引擎',
+              tech: 'Google Gemini API (Vision + Structured JSON Output)',
+              summary: '透過自適應模型探測機制連線至最新 Gemini 模型，將活動參數與海報影像同時送入多模態推論，強制輸出嚴謹結構化的 JSON 策展藍圖。',
+              highlights: [
+                '視覺色彩基因萃取：辨識主視覺海報的主色（Primary）、輔色（Secondary）與氛圍關鍵字，自動賦予官網品牌調性。',
+                '全方位企劃結構化生成：一次產出目標、細流、排程、雨備、分類預算、器材清單、三平台社群文案與報名客製欄位。',
+                'BYOK（自帶金鑰）與免金鑰示範雙模式：支援使用者輸入個人 Google AI Studio 金鑰，亦內建完整「政大校慶微光漫遊」示範專案供免金鑰體驗。'
+              ]
+            },
+            {
+              id: 'L3',
+              name: '雲端即時同步資料庫層',
+              tech: 'Firebase Authentication + Cloud Firestore (Real-time Listeners)',
+              summary: '以無伺服器（Serverless）雲端架構支撐「主辦人後台」、「大螢幕投影端」與「觀眾手機端」三端毫秒級資料同步。',
+              highlights: [
+                '三端即時狀態連動：觀眾手機送出報名、投票或 Q&A 提問後，主控台與投影大螢幕透過 Firestore 監聽器即時更新畫面與長條圖。',
+                '防重複投票與防重複核銷機制：結合票券 ID 狀態鎖定與本機驗證紀錄，確保現場報到與抽獎公平準確。',
+                '長輪詢網路容錯（experimentalForceLongPolling）：確保校園網路或複雜防火牆環境下依然穩定連線。'
+              ]
+            },
+            {
+              id: 'L4',
+              name: '部署架構與資安隱私防護',
+              tech: 'Vercel Edge Rewrites + 同網域 OAuth 代理 + SHA-256 個資隱碼鎖',
+              summary: '針對現代瀏覽器跨網域 Cookie 隔離與活動個資保護需求，設計同網域驗證代理與雙重帳密個資遮罩機制。',
+              highlights: [
+                '同網域驗證反向代理（vercel.json）：將 /__/auth/* 代理至 Firebase 驗證端，解決 Chrome 跨網域隔離導致無法登入的問題。',
+                '雙重帳密個資隱碼鎖（securityService.js）：主辦人可設定獨立安全帳密，上鎖時後台自動將參加者 Email 與手機隱碼遮罩。',
+                '活動加密未公開模式：籌備期間可將公開官網切換為「規劃中未公開」，避免未定案企劃提前曝光。'
+              ]
+            }
+          ];
+          const activeLayer = layers[interactiveState.archNodeIdx];
+
+          return `
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <span class="text-xs font-mono font-bold text-[#A46843]">03 / SYSTEM ARCHITECTURE</span>
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-1">網站運作基礎與四層技術架構</h2>
+                </div>
+                <span class="text-xs text-[#370D00]/70">點擊下方架構節點查看技術運作原理</span>
+              </div>
+
+              <!-- 互動式四層架構節點與 SVG 連線動畫 -->
+              <div class="bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative">
+                  ${layers.map((layer, idx) => {
+                    const isSelected = interactiveState.archNodeIdx === idx;
+                    return `
+                      <button onclick="selectArchNode(${idx})" class="p-4 rounded-2xl border-2 text-left transition-all relative ${isSelected ? 'bg-[#370D00] text-[#F7F5EE] border-[#A46843] shadow-hickory-sm -translate-y-1' : 'bg-[#F7F5EE] hover:bg-[#F7F5EE]/90 text-[#370D00] border-[#370D00]/15'}">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md ${isSelected ? 'bg-[#A46843] text-[#F7F5EE]' : 'bg-[#D5D2C1] text-[#370D00]'}">${layer.id}</span>
+                          <span class="w-2.5 h-2.5 rounded-full ${isSelected ? 'bg-[#BD8E62] animate-ping' : 'bg-[#370D00]/20'}"></span>
+                        </div>
+                        <h3 class="text-sm font-bold leading-snug">${layer.name}</h3>
+                        <p class="text-[11px] font-mono mt-1.5 line-clamp-2 ${isSelected ? 'text-[#BD8E62]' : 'text-[#370D00]/65'}">${layer.tech}</p>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- SVG 動態資料流向示意條 -->
+                <div class="mt-4 pt-3 border-t border-[#370D00]/10">
+                  <svg viewBox="0 0 800 36" class="w-full h-8">
+                    <line x1="80" y1="18" x2="720" y2="18" stroke="#370D00" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="80" y1="18" x2="720" y2="18" stroke="#A46843" stroke-width="3" stroke-linecap="round" class="svg-flow-active"/>
+                    <circle cx="100" cy="18" r="6" fill="${interactiveState.archNodeIdx === 0 ? '#A46843' : '#370D00'}"/>
+                    <circle cx="300" cy="18" r="6" fill="${interactiveState.archNodeIdx === 1 ? '#A46843' : '#370D00'}"/>
+                    <circle cx="500" cy="18" r="6" fill="${interactiveState.archNodeIdx === 2 ? '#A46843' : '#370D00'}"/>
+                    <circle cx="700" cy="18" r="6" fill="${interactiveState.archNodeIdx === 3 ? '#A46843' : '#370D00'}"/>
+                    <text x="400" y="33" text-anchor="middle" fill="#370D00" font-family="monospace" font-size="10" font-weight="bold">
+                      DATA FLOW: Client UI ⇄ Gemini Multimodal API ⇄ Cloud Firestore Real-time ⇄ Vercel Edge Auth
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 選中節點的技術細節面板 -->
+              <div class="bg-[#F7F5EE] rounded-2xl border border-[#370D00]/20 p-5 sm:p-6 space-y-3 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#370D00]/10 pb-3">
+                  <div>
+                    <span class="text-xs font-mono text-[#A46843] font-bold">${activeLayer.id} • ARCHITECTURE DEEP DIVE</span>
+                    <h3 class="text-lg font-black text-[#370D00]">${activeLayer.name}</h3>
+                  </div>
+                  <span class="text-xs font-mono px-3 py-1 rounded-xl bg-[#D5D2C1]/70 text-[#370D00] font-semibold">${activeLayer.tech}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#370D00]/85 leading-relaxed">${activeLayer.summary}</p>
+                <div class="grid md:grid-cols-3 gap-3 pt-1">
+                  ${activeLayer.highlights.map(h => `
+                    <div class="p-3.5 rounded-xl bg-[#D5D2C1]/40 border border-[#370D00]/10 text-xs text-[#370D00] leading-relaxed">
+                      <span class="text-[#A46843] font-bold mr-1">✦</span>${h}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 4: 從零開始建立活動 (Step 1 & 2：參數與 AI 視覺取色)
+           ----------------------------------------------------------------- */
+        case 3: {
+          const status = interactiveState.posterScanStatus;
+          return `
+            <div class="space-y-5">
+              <div>
+                <span class="text-xs font-mono font-bold text-[#A46843]">04 / WALKTHROUGH — STEP 1 & 2</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-1">從零建立活動：基本參數與主視覺 AI 智慧取色</h2>
+                <p class="text-xs sm:text-sm text-[#370D00]/75 mt-1">以實際案例「2026 國立政治大學校慶：微光漫遊」演示，點擊右側按鈕模擬 AI 掃描海報萃取配色：</p>
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-6 items-center">
+                <!-- 左側：Step 1 活動基本參數模擬表單 -->
+                <div class="lg:col-span-6 bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 space-y-3">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="w-6 h-6 rounded-lg bg-[#370D00] text-[#F7F5EE] text-xs font-bold flex items-center justify-center">1</span>
+                    <h3 class="font-bold text-sm text-[#370D00]">輸入活動基本參數</h3>
+                  </div>
+
+                  <div class="space-y-2.5 text-xs">
+                    <div class="p-2.5 rounded-xl bg-[#F7F5EE] border border-[#370D00]/15">
+                      <span class="text-[#370D00]/60 block text-[11px]">活動主題</span>
+                      <span class="font-bold text-sm text-[#370D00]">2026 國立政治大學校慶：微光漫遊</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div class="p-2.5 rounded-xl bg-[#F7F5EE] border border-[#370D00]/15">
+                        <span class="text-[#370D00]/60 block text-[11px]">活動時間</span>
+                        <span class="font-mono font-semibold text-[#370D00]">2026.12.18 18:00</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-[#F7F5EE] border border-[#370D00]/15">
+                        <span class="text-[#370D00]/60 block text-[11px]">活動地點</span>
+                        <span class="font-semibold text-[#370D00]">四維堂 & 羅馬廣場</span>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div class="p-2.5 rounded-xl bg-[#F7F5EE] border border-[#370D00]/15">
+                        <span class="text-[#370D00]/60 block text-[11px]">主辦單位</span>
+                        <span class="font-semibold text-[#370D00]">政治大學學生會活動部</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-[#F7F5EE] border border-[#370D00]/15">
+                        <span class="text-[#370D00]/60 block text-[11px]">預估規模與受眾</span>
+                        <span class="font-semibold text-[#370D00]">500 人｜全校師生與校友</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右側：Step 2 上傳海報與 AI 色彩萃取模擬器 -->
+                <div class="lg:col-span-6 bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-lg bg-[#370D00] text-[#F7F5EE] text-xs font-bold flex items-center justify-center">2</span>
+                      <h3 class="font-bold text-sm text-[#370D00]">上傳主視覺海報（自動取色）</h3>
+                    </div>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#BD8E62]/30 text-[#370D00] font-bold">GEMINI VISION</span>
+                  </div>
+
+                  <div class="grid sm:grid-cols-12 gap-4 items-center">
+                    <!-- 海報預覽與掃描線 -->
+                    <div class="sm:col-span-5 flex justify-center">
+                      <div class="relative w-40 h-52 rounded-2xl overflow-hidden border-2 border-[#370D00]/25 shadow-md bg-[#370D00]">
+                        <svg viewBox="0 0 300 400" class="w-full h-full">
+                          <rect width="300" height="400" fill="#370D00"/>
+                          <path d="M 55 340 L 55 165 A 95 95 0 0 1 245 165 L 245 340 Z" fill="#A46843" opacity="0.35"/>
+                          <circle cx="195" cy="128" r="42" fill="#BD8E62" opacity="0.9"/>
+                          <path d="M 0 285 Q 85 235 175 275 T 300 255 L 300 400 L 0 400 Z" fill="#A46843" opacity="0.75"/>
+                          <text x="24" y="202" fill="#F7F5EE" font-family="sans-serif" font-size="38" font-weight="800">微光</text>
+                          <text x="24" y="246" fill="#F7F5EE" font-family="sans-serif" font-size="38" font-weight="800">漫遊</text>
+                          <text x="24" y="276" fill="#D5D2C1" font-family="sans-serif" font-size="13">2026 政大校慶</text>
+                        </svg>
+                        ${status === 'scanning' ? `
+                          <div class="laser-line absolute left-0 right-0 h-1 bg-[#BD8E62] shadow-[0_0_15px_#BD8E62]"></div>
+                          <div class="absolute inset-0 bg-[#370D00]/40 flex items-center justify-center">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#370D00] text-[#F7F5EE] text-[11px] font-mono animate-pulse">AI 解析色彩中...</span>
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
+
+                    <!-- 互動操作與萃取結果 -->
+                    <div class="sm:col-span-7 space-y-3">
+                      <button onclick="triggerPosterScan()" class="w-full py-3 px-4 rounded-2xl bg-[#A46843] hover:bg-[#370D00] text-[#F7F5EE] font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                        <svg class="w-4 h-4 text-[#F7F5EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <span>${status === 'done' ? '重新模擬上傳海報掃描' : '點擊模擬上傳海報並 AI 取色'}</span>
+                      </button>
+
+                      ${status === 'done' ? `
+                        <div class="p-3.5 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/20 space-y-2.5 slide-animate">
+                          <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#370D00]">萃取風格：微光溫潤</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#370D00] text-[#F7F5EE]">已套用至官網</span>
+                          </div>
+                          <div class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#D5D2C1]/45">
+                              <span class="w-6 h-6 rounded-full bg-[#370D00] border border-[#F7F5EE] shrink-0"></span>
+                              <div>
+                                <div class="text-[10px] text-[#370D00]/65">主色 Primary</div>
+                                <div class="text-xs font-mono font-bold text-[#370D00]">#370D00</div>
+                              </div>
+                            </div>
+                            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#D5D2C1]/45">
+                              <span class="w-6 h-6 rounded-full bg-[#A46843] border border-[#F7F5EE] shrink-0"></span>
+                              <div>
+                                <div class="text-[10px] text-[#370D00]/65">輔色 Secondary</div>
+                                <div class="text-xs font-mono font-bold text-[#370D00]">#A46843</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ` : `
+                        <div class="p-3.5 rounded-2xl bg-[#F7F5EE]/70 border border-dashed border-[#370D00]/25 text-xs text-[#370D00]/70 leading-relaxed">
+                          點擊上方按鈕，體驗系統如何自動壓縮海報圖片並呼叫 Gemini Vision API 提取主輔色碼，讓後續生成的公開官網與簡報自動擁有統一視覺靈魂。
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 5: 從零開始建立活動 (Step 3：AI 生成企劃、預算與行銷)
+           ----------------------------------------------------------------- */
+        case 4: {
+          const tab = interactiveState.aiOutputTab;
+          const totalBudget = interactiveState.budgetItems
+            .filter(b => b.active)
+            .reduce((sum, b) => sum + b.amount, 0);
+
+          const rundowns = [
+            { time: '18:00 - 18:30', item: '微光夜市與創意攤位開放', note: '校友與教職員陸續掃碼入場，服務台發放限量微光紙燈籠' },
+            { time: '18:30 - 19:30', item: '開幕點燈儀式 ＆ 校友樂團暖場開唱', note: '長官致詞啟動點燈，樂團演唱經典校園民歌與改編曲目' },
+            { time: '19:30 - 20:30', item: '大螢幕互動投票 ＆ 第一輪幸運抽獎', note: '現場觀眾掃碼參與「最難忘的政大角落」投票，抽出 5 名好禮' },
+            { time: '20:30 - 21:30', item: '壓軸歌手合唱 ＆ 頭獎 iPad Air 抽出', note: '全場點亮手機微光大合唱，最後從已報到名單抽出壓軸頭獎' }
+          ];
+
+          return `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-mono font-bold text-[#A46843]">05 / WALKTHROUGH — STEP 3</span>
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-0.5">AI 一鍵生成三大策展核心產出（可即時編輯）</h2>
+                </div>
+
+                <!-- 分頁切換膠囊 -->
+                <div class="flex gap-1.5 bg-[#D5D2C1]/70 p-1.5 rounded-2xl border border-[#370D00]/15">
+                  <button onclick="setAiOutputTab('rundown')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${tab === 'rundown' ? 'bg-[#370D00] text-[#F7F5EE]' : 'text-[#370D00] hover:bg-[#F7F5EE]/60'}">1. 企劃細流與雨備</button>
+                  <button onclick="setAiOutputTab('budget')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${tab === 'budget' ? 'bg-[#370D00] text-[#F7F5EE]' : 'text-[#370D00] hover:bg-[#F7F5EE]/60'}">2. 互動預算試算</button>
+                  <button onclick="setAiOutputTab('marketing')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${tab === 'marketing' ? 'bg-[#370D00] text-[#F7F5EE]' : 'text-[#370D00] hover:bg-[#F7F5EE]/60'}">3. 社群與短影音腳本</button>
+                </div>
+              </div>
+
+              ${tab === 'rundown' ? `
+                <div class="grid lg:grid-cols-12 gap-5 pt-1 slide-animate">
+                  <div class="lg:col-span-7 bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-sm font-bold text-[#370D00]">活動細流表 Run-down（點擊展開執行細節）</h3>
+                      <span class="text-[11px] text-[#A46843] font-semibold">同步顯示於公開官網</span>
+                    </div>
+                    ${rundowns.map((r, idx) => `
+                      <div onclick="toggleRundown(${idx})" class="p-3 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/15 cursor-pointer hover:border-[#A46843] transition">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#370D00] text-[#F7F5EE]">${r.time}</span>
+                            <span class="text-xs sm:text-sm font-bold text-[#370D00]">${r.item}</span>
+                          </div>
+                          <span class="text-xs text-[#A46843]">${interactiveState.expandedRundownIdx === idx ? '▲' : '▼'}</span>
+                        </div>
+                        ${interactiveState.expandedRundownIdx === idx ? `
+                          <p class="text-xs text-[#370D00]/75 mt-2 pt-2 border-t border-[#370D00]/10">執行備註：${r.note}</p>
+                        ` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="lg:col-span-5 bg-[#370D00] text-[#F7F5EE] p-5 rounded-3xl flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                      <span class="text-xs font-mono text-[#BD8E62] font-bold">CONTINGENCY PLAN</span>
+                      <h3 class="text-lg font-bold">智慧雨天雙軌備案</h3>
+                      <p class="text-xs text-[#F7F5EE]/85 leading-relaxed">
+                        <strong>• 中小型降雨：</strong>戶外創意市集攤位全面移至四維堂內走廊與帳篷區，音樂會照常於室內舞台舉行。<br/><br/>
+                        <strong>• 豪大雨或颱風：</strong>戶外攤位取消，開幕式與演出全數移入四維堂室內，啟動入場人數總量管制並同步開啟線上直播。
+                      </p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-[#F7F5EE]/10 border border-[#BD8E62]/30 text-xs text-[#D5D2C1]">
+                      💡 所有生成內容在工作台內皆可直接點擊修改，並自動同步至 Word 與 Excel 匯出檔。
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${tab === 'budget' ? `
+                <div class="bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 space-y-4 slide-animate">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm font-bold text-[#370D00]">AI 預估經費與器材預算表（點擊勾選框試算經費增減）</h3>
+                      <p class="text-xs text-[#370D00]/70">在實際工作台中支援自由新增、刪除項目並即時加總金額</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-[#370D00] text-[#F7F5EE] text-right">
+                      <span class="text-[11px] text-[#BD8E62] block">即時預估總支出</span>
+                      <span class="text-xl font-mono font-black">NT$ ${totalBudget.toLocaleString()}</span>
+                    </div>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${interactiveState.budgetItems.map((b, idx) => `
+                      <button onclick="toggleBudgetItem(${idx})" class="p-3.5 rounded-2xl border text-left transition flex items-start justify-between gap-2 ${b.active ? 'bg-[#F7F5EE] border-[#370D00]/25 shadow-sm' : 'bg-[#F7F5EE]/40 border-[#370D00]/10 opacity-55'}">
+                        <div>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#BD8E62]/30 text-[#370D00]">${b.category}</span>
+                          <p class="text-xs font-bold text-[#370D00] mt-1.5">${b.item}</p>
+                          <p class="text-sm font-mono font-black text-[#A46843] mt-1">NT$ ${b.amount.toLocaleString()}</p>
+                        </div>
+                        <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${b.active ? 'bg-[#370D00] text-[#F7F5EE]' : 'border border-[#370D00]/30'}">${b.active ? '✓' : ''}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${tab === 'marketing' ? `
+                <div class="bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 space-y-3 slide-animate">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-[#370D00]">三平台社群宣傳與短影音拍攝腳本</h3>
+                    <div class="flex gap-1.5">
+                      <button onclick="setMarketingChannel('ig')" class="px-3 py-1 rounded-xl text-xs font-bold ${interactiveState.marketingChannel === 'ig' ? 'bg-[#A46843] text-[#F7F5EE]' : 'bg-[#F7F5EE] text-[#370D00]'}">Instagram 貼文</button>
+                      <button onclick="setMarketingChannel('threads')" class="px-3 py-1 rounded-xl text-xs font-bold ${interactiveState.marketingChannel === 'threads' ? 'bg-[#A46843] text-[#F7F5EE]' : 'bg-[#F7F5EE] text-[#370D00]'}">Threads 脆文</button>
+                      <button onclick="setMarketingChannel('video')" class="px-3 py-1 rounded-xl text-xs font-bold ${interactiveState.marketingChannel === 'video' ? 'bg-[#A46843] text-[#F7F5EE]' : 'bg-[#F7F5EE] text-[#370D00]'}">30秒短影音腳本</button>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/15 text-xs sm:text-sm text-[#370D00] leading-relaxed">
+                    ${interactiveState.marketingChannel === 'ig' ? `
+                      <p class="font-bold text-[#A46843] mb-1">Instagram 視覺宣傳文案（含 Hashtag 策略）</p>
+                      <p>✨ 2026 國立政治大學校慶：微光漫遊 ✨<br/>夜幕降臨，微光點亮。今年校慶讓我們在四維堂與羅馬廣場草地上相聚！🌙<br/>💬 微光市集 × 🎸 校友樂團壓軸 × 🎁 掃碼報到抽 iPad Air！<br/>👉 立即點擊首頁連結免費索取專屬 QR Code 電子門票！ #政大校慶 #微光漫遊 #EventCopilot</p>
+                    ` : interactiveState.marketingChannel === 'threads' ? `
+                      <p class="font-bold text-[#A46843] mb-1">Threads 高互動口語短文</p>
+                      <p>今年的政大之夜真的有夠浪漫⋯ 羅馬廣場草地直接變身微光市集，晚上還有校友樂團跟歌手壓軸開唱！🎸<br/>重點是現場掃碼報到就能抽 iPad Air 跟市集大紅包，有人要跟我一起去四維堂領限量紙燈籠嗎？💡✨（免費索票連結在 Bio！）</p>
+                    ` : `
+                      <div class="grid sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-[#D5D2C1]/45"><strong class="text-[#A46843] block mb-1">黃金前 3 秒 Hook</strong>「今年政大校慶最浪漫的夜間派對，真的不來嗎？」（快速切換點燈畫面）</div>
+                        <div class="p-3 rounded-xl bg-[#D5D2C1]/45"><strong class="text-[#A46843] block mb-1">畫面運鏡建議</strong>手持推進運鏡：從草地市集燈火特寫到手機出示 QR Code 一秒掃碼入場。</div>
+                        <div class="p-3 rounded-xl bg-[#D5D2C1]/45"><strong class="text-[#A46843] block mb-1">口播台詞</strong>12月18號四維堂見！免費報名拿電子門票，現場掃碼直接抽 iPad Air！</div>
+                      </div>
+                    `}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 6: 一頁式活動官網與個資隱碼保護 (Step 4)
+           ----------------------------------------------------------------- */
+        case 5: {
+          const locked = interactiveState.privacyLocked;
+          return `
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs font-mono font-bold text-[#A46843]">06 / WALKTHROUGH — STEP 4</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-0.5">一頁式活動官網報名 × 雙重帳密個資隱碼鎖</h2>
+                <p class="text-xs sm:text-sm text-[#370D00]/75 mt-0.5">試著在左側手機模擬器點擊「送出模擬報名」，觀察右側後台名單如何即時同步並受隱碼鎖保護：</p>
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                <!-- 左側：公開一頁式官網手機模擬器 -->
+                <div class="lg:col-span-5 bg-[#370D00] rounded-3xl p-4 text-[#F7F5EE] shadow-hickory-sm flex flex-col justify-between">
+                  <div class="bg-[#F7F5EE] text-[#370D00] rounded-2xl p-4 space-y-3 flex-1">
+                    <div class="flex items-center justify-between border-b border-[#370D00]/10 pb-2">
+                      <span class="text-[10px] font-mono bg-[#370D00] text-[#F7F5EE] px-2 py-0.5 rounded">/?event=demo_id</span>
+                      <span class="text-[10px] font-bold text-[#A46843]">公開一頁式官網</span>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-[#370D00] text-[#F7F5EE]">
+                      <h4 class="text-xs font-bold">2026 政大校慶：微光漫遊</h4>
+                      <p class="text-[10px] text-[#D5D2C1] mt-0.5">12.18 (五) 18:00｜四維堂 & 羅馬廣場</p>
+                    </div>
+
+                    ${!interactiveState.ticketIssued ? `
+                      <div class="space-y-2 text-xs">
+                        <div>
+                          <label class="text-[10px] font-bold text-[#370D00]/70">參加者姓名</label>
+                          <input id="sim-name" type="text" value="${interactiveState.attendeeNameInput}" oninput="interactiveState.attendeeNameInput=this.value" class="w-full px-2.5 py-1.5 rounded-lg border border-[#370D00]/20 bg-[#D5D2C1]/35 text-xs font-medium"/>
+                        </div>
+                        <div>
+                          <label class="text-[10px] font-bold text-[#370D00]/70">系級 / 所屬單位（AI 客製欄位）</label>
+                          <input id="sim-dept" type="text" value="${interactiveState.attendeeDeptInput}" oninput="interactiveState.attendeeDeptInput=this.value" class="w-full px-2.5 py-1.5 rounded-lg border border-[#370D00]/20 bg-[#D5D2C1]/35 text-xs font-medium"/>
+                        </div>
+                        <button onclick="simulateRegister()" class="w-full py-2.5 rounded-xl bg-[#A46843] hover:bg-[#370D00] text-[#F7F5EE] font-bold text-xs transition mt-1">
+                          送出模擬報名並領取 QR 門票
+                        </button>
+                      </div>
+                    ` : `
+                      <div class="p-3 rounded-xl bg-[#D5D2C1]/50 border border-[#A46843]/40 text-center space-y-2 slide-animate">
+                        <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#370D00] text-[#F7F5EE]">報名成功！電子入場憑證</span>
+                        <div class="w-24 h-24 mx-auto bg-[#F7F5EE] p-2 rounded-xl border border-[#370D00]/20 flex items-center justify-center">
+                          <!-- 模擬 QR Code SVG -->
+                          <svg viewBox="0 0 64 64" class="w-full h-full fill-[#370D00]">
+                            <rect x="4" y="4" width="18" height="18" fill="none" stroke="#370D00" stroke-width="4"/>
+                            <rect x="9" y="9" width="8" height="8"/>
+                            <rect x="42" y="4" width="18" height="18" fill="none" stroke="#370D00" stroke-width="4"/>
+                            <rect x="47" y="9" width="8" height="8"/>
+                            <rect x="4" y="42" width="18" height="18" fill="none" stroke="#370D00" stroke-width="4"/>
+                            <rect x="9" y="47" width="8" height="8"/>
+                            <rect x="28" y="8" width="6" height="6"/><rect x="28" y="20" width="8" height="8"/><rect x="42" y="28" width="10" height="6"/><rect x="28" y="44" width="12" height="12"/>
+                          </svg>
+                        </div>
+                        <p class="text-[11px] font-bold text-[#370D00]">${interactiveState.attendeeNameInput}（${interactiveState.attendeeDeptInput}）</p>
+                        <p class="text-[10px] text-[#370D00]/70">支援串接 EmailJS 自動寄送門票通知信</p>
+                        <button onclick="resetRegisterSim()" class="text-[10px] underline text-[#A46843] font-semibold">再模擬一位參加者</button>
+                      </div>
+                    `}
+                  </div>
+                </div>
+
+                <!-- 右側：主辦人後台名單與個資隱碼鎖 -->
+                <div class="lg:col-span-7 bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 flex flex-col justify-between space-y-4">
+                  <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 class="text-sm font-bold text-[#370D00]">後台即時報名名單（共 ${interactiveState.registrations.length} 人）</h3>
+                        <p class="text-[11px] text-[#370D00]/70">資料即時寫入 Cloud Firestore 並受隱碼鎖保護</p>
+                      </div>
+
+                      <button onclick="togglePrivacyLock()" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${locked ? 'bg-[#370D00] text-[#F7F5EE] hover:bg-[#A46843]' : 'bg-[#BD8E62]/45 text-[#370D00] border border-[#A46843]'}">
+                        <span>${locked ? '🔒 個資隱碼保護中（點擊解鎖）' : '🔓 已輸入安全帳密解鎖（點擊上鎖）'}</span>
+                      </button>
+                    </div>
+
+                    <div class="bg-[#F7F5EE] rounded-2xl border border-[#370D00]/15 overflow-hidden">
+                      <table class="w-full text-xs text-left">
+                        <thead class="bg-[#D5D2C1]/50 text-[#370D00]/80 border-b border-[#370D00]/15">
+                          <tr>
+                            <th class="py-2.5 px-3">姓名</th>
+                            <th class="py-2.5 px-3">Email</th>
+                            <th class="py-2.5 px-3">手機號碼</th>
+                            <th class="py-2.5 px-3">系級</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#370D00]/10">
+                          ${interactiveState.registrations.map(r => `
+                            <tr>
+                              <td class="py-2.5 px-3 font-bold text-[#370D00]">${r.name}</td>
+                              <td class="py-2.5 px-3 font-mono text-[#370D00]/80">${locked ? maskEmail(r.email) : r.email}</td>
+                              <td class="py-2.5 px-3 font-mono text-[#370D00]/80">${locked ? maskPhone(r.phone) : r.phone}</td>
+                              <td class="py-2.5 px-3 text-[#370D00]/75">${locked ? '已加密遮罩' : r.dept}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-[#F7F5EE] border border-[#370D00]/15 text-xs text-[#370D00]/80 flex items-center justify-between gap-3">
+                    <span>🛡️ <strong>資安設計亮點：</strong>即使在公共場合投影後台畫面，未解鎖前所有個資與 Excel 匯出檔皆自動套用隱碼遮罩。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 7: 活動現場實戰 (QR 報到、即時互動牆與大螢幕抽獎)
+           ----------------------------------------------------------------- */
+        case 6: {
+          const totalVotes = interactiveState.pollOptions.reduce((s, o) => s + o.votes, 0);
+
+          return `
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs font-mono font-bold text-[#A46843]">07 / LIVE EVENT OPERATIONS</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-0.5">活動現場三合一實戰：即時投票 × Q&A 審核 × 大螢幕抽獎</h2>
+                <p class="text-xs sm:text-sm text-[#370D00]/75 mt-0.5">此頁為可操作演練台！請親自點擊投票選項、核准觀眾留言或啟動現場抽獎：</p>
+              </div>
+
+              <div class="grid lg:grid-cols-3 gap-4">
+                <!-- 模組 1：大螢幕即時投票 -->
+                <div class="bg-[#D5D2C1]/45 p-4 rounded-3xl border border-[#370D00]/15 flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#370D00] text-[#F7F5EE]">LIVE POLL</span>
+                      <span class="text-xs font-mono text-[#A46843] font-bold">總票數：${totalVotes}</span>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold text-[#370D00]">你最難忘的政大角落是哪裡？（點擊投票）</h3>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${interactiveState.pollOptions.map(opt => {
+                      const pct = Math.round((opt.votes / totalVotes) * 100);
+                      const isVoted = interactiveState.userVotedId === opt.id;
+                      return `
+                        <button onclick="castPollVote('${opt.id}')" class="w-full text-left p-2.5 rounded-xl bg-[#F7F5EE] border transition relative overflow-hidden ${isVoted ? 'border-[#A46843] ring-1 ring-[#A46843]' : 'border-[#370D00]/15 hover:border-[#A46843]'}">
+                          <div class="absolute inset-y-0 left-0 bg-[#BD8E62]/30 transition-all duration-500" style="width: ${pct}%"></div>
+                          <div class="relative z-10 flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#370D00] truncate pr-2">${opt.label}</span>
+                            <span class="font-mono font-bold text-[#A46843] shrink-0">${pct}% (${opt.votes})</span>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- 模組 2：觀眾 Q&A 留言審核牆 -->
+                <div class="bg-[#D5D2C1]/45 p-4 rounded-3xl border border-[#370D00]/15 flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#A46843] text-[#F7F5EE]">Q&A MODERATION</span>
+                      <span class="text-[11px] text-[#370D00]/70">防不雅字眼把關</span>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold text-[#370D00]">觀眾手機掃碼提問 ＆ 主辦人審核上牆</h3>
+                  </div>
+
+                  <div class="space-y-2.5 flex-1">
+                    ${interactiveState.pendingQuestions.map(q => `
+                      <div class="p-3 rounded-2xl bg-[#F7F5EE] border ${q.approved ? 'border-[#370D00]/30' : 'border-dashed border-[#A46843]'} space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="text-[11px] font-bold text-[#370D00]">${q.author}</span>
+                          <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${q.approved ? 'bg-[#370D00] text-[#F7F5EE]' : 'bg-[#BD8E62]/40 text-[#370D00]'}">
+                            ${q.approved ? '✓ 已投影上大螢幕' : '待審核留言'}
+                          </span>
+                        </div>
+                        <p class="text-xs text-[#370D00]/85 leading-snug">${q.text}</p>
+                        ${!q.approved ? `
+                          <button onclick="approveQuestion('${q.id}')" class="w-full py-1.5 rounded-lg bg-[#A46843] hover:bg-[#370D00] text-[#F7F5EE] text-[11px] font-bold transition">
+                            核准並投影至大螢幕
+                          </button>
+                        ` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- 模組 3：已報到名單大螢幕幸運抽獎機 -->
+                <div class="bg-[#370D00] text-[#F7F5EE] p-4 rounded-3xl flex flex-col justify-between space-y-3 shadow-hickory-sm">
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#BD8E62] text-[#370D00]">LUCKY DRAW</span>
+                      <span class="text-[11px] text-[#D5D2C1]">僅限 QR 已報到者</span>
+                    </div>
+                    <h3 class="text-sm font-bold">大螢幕幸運抽獎（頭獎：iPad Air）</h3>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-[#F7F5EE]/10 border border-[#BD8E62]/40 text-center space-y-2 my-auto">
+                    <span class="text-[11px] text-[#BD8E62] block">中獎得主顯示區</span>
+                    <div id="raffle-display" class="text-xl font-black tracking-wide text-[#F7F5EE] py-2">
+                      ${interactiveState.raffleWinner ? `🎉 ${interactiveState.raffleWinner}` : '等待抽出幸運兒...'}
+                    </div>
+                    <p class="text-[10px] text-[#D5D2C1]/80">自動排除已中獎者，結果即時寫入結案名冊</p>
+                  </div>
+
+                  <button onclick="spinRaffle()" ${interactiveState.raffleSpinning ? 'disabled' : ''} class="w-full py-3 rounded-2xl bg-[#A46843] hover:bg-[#BD8E62] hover:text-[#370D00] text-[#F7F5EE] font-black text-xs transition disabled:opacity-50">
+                    ${interactiveState.raffleSpinning ? '抽獎轉盤滾動中...' : '🎰 啟動現場幸運抽獎'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* -----------------------------------------------------------------
+           SLIDE 8: 一鍵多格式匯出與展演總結 (Deliverables & Summary)
+           ----------------------------------------------------------------- */
+        case 7: {
+          const deliverables = [
+            {
+              ext: '.DOCX',
+              title: '完整活動企劃書',
+              lib: 'docx 引擎純前端生成',
+              desc: '自動排版活動宗旨、目標亮點、Run-down 細流表、籌備排程與雨天備案，可直接繳交學校課外組或贊助商審核。',
+              sections: ['封面與活動基本資訊表', '活動目標與核心亮點', '完整時段細流與雨備方案']
+            },
+            {
+              ext: '.XLSX',
+              title: '預算與器材籌備總表',
+              lib: 'SheetJS (xlsx) 多工作表生成',
+              desc: '自動建立「活動總覽」、「分類預算表（含自動加總公式）」與「場地器材責任分工表」三大分頁，總務報帳零誤差。',
+              sections: ['Sheet 1：活動基本參數總覽', 'Sheet 2：分類預算明細與總計', 'Sheet 3：器材數量與負責組別']
+            },
+            {
+              ext: '.XLSX',
+              title: '報名與現場抽獎結案名冊',
+              lib: '即時同步雲端狀態匯出',
+              desc: '一鍵拉取最新報名名單、QR Code 報到時間戳記、客製欄位回答與大螢幕抽獎中獎獎項，並自動套用個資隱碼設定。',
+              sections: ['總報名人數與實際報到率統計', '每位參加者報到與中獎狀態', '支援隱碼遮罩保護個資安全']
+            },
+            {
+              ext: '.PPTX + 識別證',
+              title: '主視覺提案簡報 ＆ 工作證',
+              lib: 'PptxGenJS + A4 列印排版',
+              desc: '將上傳的主視覺海報與萃取色碼自動嵌入 PowerPoint 提案簡報；另提供一鍵匯入名冊批量產生 A4 可列印工作人員識別吊牌。',
+              sections: ['自動套用主色輔色的提案簡報', '內嵌主視覺海報高畫質圖檔', '批量生成含職稱組別的工作證']
+            }
+          ];
+          const activeDoc = deliverables[interactiveState.exportDocIdx];
+
+          return `
+            <div class="space-y-5">
+              <div>
+                <span class="text-xs font-mono font-bold text-[#A46843]">08 / DELIVERABLES & CONCLUSION</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#370D00] mt-0.5">一鍵多格式專業交付 ＆ 專案核心價值總結</h2>
+                <p class="text-xs sm:text-sm text-[#370D00]/75 mt-0.5">點擊下方四種匯出交付物卡片，檢視系統如何打通活動策展的「最後一哩路」：</p>
+              </div>
+
+              <!-- 四張匯出卡片 -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                ${deliverables.map((d, idx) => `
+                  <button onclick="selectExportDoc(${idx})" class="p-4 rounded-2xl border-2 text-left transition-all ${interactiveState.exportDocIdx === idx ? 'bg-[#370D00] text-[#F7F5EE] border-[#A46843] shadow-hickory-sm -translate-y-0.5' : 'bg-[#D5D2C1]/45 hover:bg-[#D5D2C1]/75 text-[#370D00] border-[#370D00]/15'}">
+                    <span class="inline-block font-mono text-xs font-black px-2.5 py-0.5 rounded-lg ${interactiveState.exportDocIdx === idx ? 'bg-[#BD8E62] text-[#370D00]' : 'bg-[#370D00] text-[#F7F5EE]'}">${d.ext}</span>
+                    <h3 class="text-sm font-bold mt-2">${d.title}</h3>
+                    <p class="text-[11px] mt-1 ${interactiveState.exportDocIdx === idx ? 'text-[#D5D2C1]' : 'text-[#370D00]/65'}">${d.lib}</p>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- 選中交付物預覽框 -->
+              <div class="bg-[#D5D2C1]/45 p-5 rounded-3xl border border-[#370D00]/15 grid md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-7 space-y-2">
+                  <span class="text-xs font-mono font-bold text-[#A46843]">EXPORT PREVIEW • ${activeDoc.ext}</span>
+                  <h3 class="text-lg font-black text-[#370D00]">${activeDoc.title}</h3>
+                  <p class="text-xs sm:text-sm text-[#370D00]/80 leading-relaxed">${activeDoc.desc}</p>
+                </div>
+                <div class="md:col-span-5 bg-[#F7F5EE] p-4 rounded-2xl border border-[#370D00]/15 space-y-2">
+                  <span class="text-xs font-bold text-[#370D00] block">自動生成內容結構：</span>
+                  ${activeDoc.sections.map(s => `
+                    <div class="flex items-center gap-2 text-xs text-[#370D00]/85">
+                      <span class="w-4 h-4 rounded-full bg-[#BD8E62]/40 text-[#370D00] font-bold flex items-center justify-center text-[10px]">✓</span>
+                      <span>${s}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 底部總結橫幅 -->
+              <div class="p-5 rounded-3xl bg-[#370D00] text-[#F7F5EE] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1 text-center sm:text-left">
+                  <span class="text-xs font-mono text-[#BD8E62] font-bold">THANK YOU FOR LISTENING • Q&A</span>
+                  <h3 class="text-lg font-bold">讓 AI 承擔繁瑣文書，把時間留給人與人的現場溫度</h3>
+                  <p class="text-xs text-[#D5D2C1]">歡迎掃描或開啟線上網址親自體驗免金鑰「示範專案模式」！</p>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <button onclick="goToSlide(0)" class="px-4 py-2.5 rounded-xl bg-[#F7F5EE]/15 hover:bg-[#F7F5EE]/25 text-[#F7F5EE] text-xs font-bold transition">
+                    回到封面
+                  </button>
+                  <a href="https://eventcopilot.vercel.app/" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-[#A46843] hover:bg-[#BD8E62] hover:text-[#370D00] text-[#F7F5EE] text-xs font-black transition shadow-sm">
+                    前往實機操作演示 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* =====================================================================
+       各頁互動事件處理函式 (Interactive Handlers)
+       ===================================================================== */
+    function selectCoverPalette(idx) {
+      interactiveState.coverPaletteIdx = idx;
+      renderSlide();
+    }
+
+    function selectPainPoint(idx) {
+      interactiveState.painPointIdx = idx;
+      renderSlide();
+    }
+
+    function selectArchNode(idx) {
+      interactiveState.archNodeIdx = idx;
+      renderSlide();
+    }
+
+    function triggerPosterScan() {
+      interactiveState.posterScanStatus = 'scanning';
+      renderSlide();
+      showToast('正在呼叫 Gemini Vision 萃取主視覺色彩...');
+      setTimeout(() => {
+        interactiveState.posterScanStatus = 'done';
+        renderSlide();
+        showToast('色彩基因萃取完成：主色 #370D00 / 輔色 #A46843');
+      }, 1500);
+    }
+
+    function setAiOutputTab(tab) {
+      interactiveState.aiOutputTab = tab;
+      renderSlide();
+    }
+
+    function toggleRundown(idx) {
+      interactiveState.expandedRundownIdx = interactiveState.expandedRundownIdx === idx ? -1 : idx;
+      renderSlide();
+    }
+
+    function toggleBudgetItem(idx) {
+      interactiveState.budgetItems[idx].active = !interactiveState.budgetItems[idx].active;
+      renderSlide();
+    }
+
+    function setMarketingChannel(ch) {
+      interactiveState.marketingChannel = ch;
+      renderSlide();
+    }
+
+    function simulateRegister() {
+      const name = (interactiveState.attendeeNameInput || '').trim() || '新參加者';
+      const dept = (interactiveState.attendeeDeptInput || '').trim() || '政大學生';
+      interactiveState.ticketIssued = true;
+      interactiveState.registrations.unshift({
+        name,
+        email: 'yourou.lin@nccu.edu.tw',
+        phone: '0988-168-520',
+        dept
+      });
+      renderSlide();
+      showToast(`已為「${name}」生成專屬 QR Code 門票並同步至後台！`);
+    }
+
+    function resetRegisterSim() {
+      interactiveState.ticketIssued = false;
+      interactiveState.attendeeNameInput = '張宇軒';
+      interactiveState.attendeeDeptInput = '經濟系二';
+      renderSlide();
+    }
+
+    function togglePrivacyLock() {
+      interactiveState.privacyLocked = !interactiveState.privacyLocked;
+      renderSlide();
+      showToast(interactiveState.privacyLocked ? '已重新上鎖，個資自動隱碼遮罩' : '已驗證安全帳密，顯示完整個資');
+    }
+
+    function castPollVote(optionId) {
+      if (interactiveState.userVotedId === optionId) return;
+      if (interactiveState.userVotedId) {
+        const prev = interactiveState.pollOptions.find(o => o.id === interactiveState.userVotedId);
+        if (prev) prev.votes--;
+      }
+      const target = interactiveState.pollOptions.find(o => o.id === optionId);
+      if (target) {
+        target.votes++;
+        interactiveState.userVotedId = optionId;
+        renderSlide();
+        showToast(`投票已即時同步至大螢幕：${target.label}`);
+      }
+    }
+
+    function approveQuestion(qId) {
+      const q = interactiveState.pendingQuestions.find(item => item.id === qId);
+      if (q) {
+        q.approved = true;
+        renderSlide();
+        showToast('留言已核准並投影至現場大螢幕！');
+      }
+    }
+
+    function spinRaffle() {
+      if (interactiveState.raffleSpinning) return;
+      const candidates = ['李政緯（財政三）', '陳婉婷（傳播一）', '林語柔（資管三）', '王誌嘉（企管校友）', '許雅婷（國貿所）'];
+      interactiveState.raffleSpinning = true;
+      renderSlide();
+
+      let count = 0;
+      const timer = setInterval(() => {
+        const display = document.getElementById('raffle-display');
+        if (display) {
+          display.textContent = candidates[count % candidates.length];
+        }
+        count++;
+        if (count > 16) {
+          clearInterval(timer);
+          const winner = candidates[Math.floor(Math.random() * candidates.length)];
+          interactiveState.raffleSpinning = false;
+          interactiveState.raffleWinner = winner;
+          renderSlide();
+          showToast(`恭喜「${winner}」獲得頭獎 iPad Air！`);
+        }
+      }, 90);
+    }
+
+    function selectExportDoc(idx) {
+      interactiveState.exportDocIdx = idx;
+      renderSlide();
+    }
+
+    /* =====================================================================
+       簡報導覽控制 (Navigation, Overview, Fullscreen, Export HTML)
+       ===================================================================== */
+    function renderSlide() {
+      const contentEl = document.getElementById('slide-content');
+      contentEl.classList.remove('slide-animate');
+      void contentEl.offsetWidth; // 觸發重繪以重播進場動畫
+      contentEl.innerHTML = getSlideHTML(currentSlide);
+      contentEl.classList.add('slide-animate');
+
+      // 更新頁碼與進度條
+      const total = slidesMeta.length;
+      document.getElementById('slide-counter').textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('slide-footer-title').textContent = slidesMeta[currentSlide].title;
+      document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / total) * 100}%`;
+
+      // 更新上下頁按鈕狀態
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === total - 1;
+
+      // 更新頂部頁碼導覽膠囊
+      const navPills = document.getElementById('top-nav-pills');
+      navPills.innerHTML = slidesMeta.map((s, idx) => `
+        <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-xl text-[11px] font-bold transition ${idx === currentSlide ? 'bg-[#370D00] text-[#F7F5EE] shadow-xs' : 'text-[#370D00]/70 hover:text-[#370D00] hover:bg-[#F7F5EE]/60'}">
+          ${s.short}
+        </button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slidesMeta.length) return;
+      currentSlide = idx;
+      renderSlide();
+    }
+
+    function nextSlide() {
+      if (currentSlide < slidesMeta.length - 1) {
+        currentSlide++;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overview-modal');
+      const grid = document.getElementById('overview-grid');
+      const isHidden = modal.classList.contains('hidden');
+
+      if (isHidden) {
+        grid.innerHTML = slidesMeta.map((s, idx) => `
+          <button onclick="goToSlide(${idx}); toggleOverview();" class="p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-3 ${idx === currentSlide ? 'bg-[#370D00] text-[#F7F5EE] border-[#A46843]' : 'bg-[#D5D2C1]/45 hover:bg-[#D5D2C1]/80 text-[#370D00] border-[#370D00]/15'}">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded w-fit ${idx === currentSlide ? 'bg-[#BD8E62] text-[#370D00]' : 'bg-[#370D00] text-[#F7F5EE]'}">SLIDE 0${idx + 1}</span>
+            <p class="text-sm font-bold leading-snug">${s.title}</p>
+          </button>
+        `).join('');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('請按瀏覽器的 F11 進入全螢幕演示');
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    function downloadPresentation() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Event_Copilot_期末展演互動簡報.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載獨立 HTML 簡報檔，可於無網路環境直接開啟演示！');
+    }
+
+    // 鍵盤快捷鍵支援 (左右方向鍵、空白鍵、F 全螢幕、G 總覽)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullScreen();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      } else if (e.key === 'Escape') {
+        document.getElementById('overview-modal').classList.add('hidden');
+      }
+    });
+
+    // 初始化渲染第一頁
+    window.addEventListener('DOMContentLoaded', renderSlide);
+  </script>
+</body>
+</html>
